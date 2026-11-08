@@ -121,6 +121,7 @@ dependencies = [
     { name = "imagehash" },
     { name = "imagesize" },
     { name = "pillow" },
+    { name = "platformdirs" },
     { name = "send2trash" },
 ]
 
@@ -138,6 +139,7 @@ requires-dist = [
     { name = "imagehash", specifier = ">=4.3.2" },
     { name = "imagesize", specifier = ">=2.0.0" },
     { name = "pillow", specifier = ">=12.1.1" },
+    { name = "platformdirs", specifier = ">=4.11.3" },
     { name = "send2trash", specifier = ">=2.1.0" },
 ]
 
