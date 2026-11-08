@@ -59,6 +59,7 @@ def is_image(file: Path) -> bool:
         "jpg",
         "jpeg",
         "jfif",
+        "jxl",
         "png",
         "gif",
         "gifv",

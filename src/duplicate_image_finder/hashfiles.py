@@ -10,6 +10,7 @@ from typing import Literal
 
 import imagehash
 import imagesize
+import pillow_jxl  # noqa: F401 # JXL support gets activated by importing this
 from PIL import Image, UnidentifiedImageError
 from send2trash import send2trash
 
