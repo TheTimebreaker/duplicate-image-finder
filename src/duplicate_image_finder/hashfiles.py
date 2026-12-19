@@ -11,6 +11,7 @@ from typing import Literal
 import imagehash
 import imagesize
 import pillow_jxl  # noqa: F401 # JXL support gets activated by importing this
+from everything_path_walker import iter_files
 from PIL import Image, UnidentifiedImageError
 from send2trash import send2trash
 
@@ -98,9 +99,7 @@ class Hashfile:
     def _read_hashes(self) -> None:
         allfiles_filenames: set[str] = set()
         hashfiles: list[Path] = []
-        for file in self.path.iterdir():
-            if not file.is_file():
-                continue
+        for file in iter_files(self.path, include_subdirs=False):
             if self.basename in file.name and self.ext in file.name and not file.name.endswith(".bak"):
                 hashfiles.append(file)
             else:
@@ -155,7 +154,7 @@ class Hashfile:
     def _generate_hashes(self) -> None:
         """Generates hashes for all files in folder and saves them into a hash file that gets used for later runs to cut down processing."""
         last_save = time.time()
-        for i, file in enumerate(self.path.iterdir()):
+        for i, file in enumerate(iter_files(self.path, include_subdirs=False)):
             logging.info("Generating hashes, dimensions and filesize (#%s)... ", str(i))
             if file.name in self.data:  # Skips files that already have a stored hash
                 continue
@@ -240,7 +239,7 @@ class ArchiveHashfile(Hashfile):
         hashes = Hashfile(self.path)
         rm_files: list[Path] = []
         self.hashfile_changes = True
-        for i, filepath in enumerate(self.path.iterdir()):
+        for i, filepath in enumerate(iter_files(self.path, include_subdirs=False)):
             logging.info("Generating archive hashes, dimensions and filesize (#%s)... ", str(i))
             if not is_image(filepath):
                 continue
